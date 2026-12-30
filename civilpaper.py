@@ -101,11 +101,24 @@ def publication_relation(x):
  return out
 def authors_crossref(x):
  return [clean(' '.join(str(a.get(v,'')) for v in ('given','family'))) for a in x.get('author',[])][:30]
+def publisher_pii(value):
+ value=str(value or '').strip()
+ if re.fullmatch(r'S[0-9X]{16}',value,re.I):return value.upper()
+ u=up.urlsplit(safe_url(value))
+ if u.scheme!='https' or u.hostname not in {'www.sciencedirect.com','sciencedirect.com','api.elsevier.com','linkinghub.elsevier.com'}:return ''
+ m=re.search(r'/pii[:/](S[0-9X]{16})(?:/|$)',up.unquote(u.path),re.I)
+ return m.group(1).upper() if m else ''
+
 def normalize_crossref(x,source):
  d=doi(x.get('DOI'));title=clean((x.get('title') or [''])[0]);j=clean((x.get('container-title') or [''])[0])
  if not d or not title or not j:return None,None
  abstract=clean(x.get('abstract'))
  row=dict(id='doi:'+d,doi=d,title=title[:600],journal=j[:200],authors=authors_crossref(x),link=doi_link(d),online=parts_date(x.get('published-online')),issued=parts_date(x.get('issued')),created=iso_day((x.get('created') or {}).get('date-time')),type=clean(x.get('type')),feed_date=None,has_abstract=bool(abstract),relations=publication_relation(x),sources=[source],first_seen=None,last_seen=None)
+ alternatives=x.get('alternative-id') or []
+ if not isinstance(alternatives,list):alternatives=[]
+ links=[i.get('URL') for i in x.get('link',[]) if isinstance(i,dict)]
+ captured={v for a in alternatives+links if (v:=publisher_pii(a))}
+ if len(captured)==1:row['publisher_pii']=captured.pop()
  return row,abstract
 def xml_name(x):return x.tag.split('}')[-1]
 def xml_value(item,*names):
@@ -245,7 +258,7 @@ def ai_enrich(data,abstracts,now,enabled,model_call=request_summary,limit=5,mont
   if persist:persist(data)
  return new
 def rank_recent(data,only_new=True):
- rows=list(data['rows'].values());ids=set(data.get('daily_new',[]));rows=[r for r in rows if (not only_new or r['id'] in ids) and r.get('match',0)>=10]
+ rows=list(data['rows'].values());ids=set(data.get('daily_new',[]));rows=[r for r in rows if (not only_new or r['id'] in ids) and r.get('match',0)>=10 and doi(r.get('doi'))]
  def order(r):return (r.get('match',0),bool(r.get('summary')),bool(r.get('has_abstract')),r.get('online') or r.get('first_seen') or '',r['id'])
  rows.sort(key=order,reverse=True); selected=[];excluded=set(); links={}
  for r in data['rows'].values():
@@ -314,12 +327,29 @@ def import_opml(path,config):
   # Import only from deliberately supplied OPML; caller reviews public output.
   feeds.append({'id':'feed-'+sha(url)[:12],'name':clean(node.attrib.get('title') or node.attrib.get('text') or '公共期刊订阅')[:200],'url':url});already.add(url)
  return feeds
+def publication_view(data):
+ # Sources stay intact. Title similarity alone does not establish article identity.
+ confirmed={k:dict(r) for k,r in data['rows'].items() if doi(r.get('doi'))}
+ by_pii={};pending=[];matched=0
+ for key,r in confirmed.items():
+  if pii:=publisher_pii(r.get('publisher_pii')):by_pii.setdefault(pii,set()).add(key)
+ for key,r in data['rows'].items():
+  if key in confirmed:continue
+  matches=by_pii.get(publisher_pii(r.get('link')),set())
+  if len(matches)==1:
+   target=confirmed[next(iter(matches))]
+   target['sources']=sorted(set(target.get('sources',[]))|set(r.get('sources',[])))
+   matched+=1
+  else:pending.append(r)
+ return confirmed,pending,matched
+
 def build(data,out):
- rows=list(data['rows'].values())
+ confirmed,pending,matched=publication_view(data)
+ rows=list(confirmed.values())
  for r in rows:
   assert r['id'] and r['title'] and r['journal']
  payload={'schema':1,'mode':data['mode'],'updated':data['updated'],'rows':[safe_record(r) for r in rows],
-          'daily_new':data['daily_new'],'selected':[r['id'] for r in rank_recent(data)[:5]],'health':data['health']}
+          'daily_new':[k for k in data['daily_new'] if k in confirmed],'pending':[{'title':r['title'],'journal':r['journal'],'link':safe_url(r.get('link'))} for r in pending], 'matched_by_pii':matched,'selected':[r['id'] for r in rank_recent(data)[:5]],'health':data['health']}
  s=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('&',r'\u0026')
  template=(ROOT/'web/index.html').read_text(encoding='utf-8')
  assert template.count('CIVILPAPER_DATA')==1
@@ -327,7 +357,7 @@ def build(data,out):
  out.mkdir(parents=True,exist_ok=True)
  (out/'index.html').write_text(page,encoding='utf-8')
  (out/'.nojekyll').write_text('')
- marker={'sha256':sha(page),'mode':data['mode'],'updated':data['updated'],'date':data['updated'][:10],'count':len(rows),'selected':len(payload['selected']),'new_count':len(data['daily_new']),'source_issues':sum(v['status'] in ('unavailable','partial') for v in data['health'].values())}
+ marker={'sha256':sha(page),'mode':data['mode'],'updated':data['updated'],'date':data['updated'][:10],'count':len(rows),'selected':len(payload['selected']),'new_count':len(payload['daily_new']),'pending_count':len(pending),'matched_by_pii':matched,'source_issues':sum(v['status'] in ('unavailable','partial') for v in data['health'].values())}
  write(out/'status.json',marker)
  return marker
 def persist_git(state_path,state):
