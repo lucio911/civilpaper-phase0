@@ -1,0 +1,14 @@
+{
+  "timezone": "Asia/Shanghai",
+  "initial_lookback_days": 7,
+  "update_overlap_days": 2,
+  "request_gap_seconds": 2,
+  "max_pages_per_source": 5,
+  "journals": [
+    {"id":"tust","name":"Tunnelling and Underground Space Technology","short":"TUST","issn":"0886-7798","rss":"https://rss.sciencedirect.com/publication/science/08867798"},
+    {"id":"cg","name":"Computers and Geotechnics","short":"C&G","issn":"0266-352X","rss":"https://rss.sciencedirect.com/publication/science/0266352X"},
+    {"id":"jgge","name":"Journal of Geotechnical and Geoenvironmental Engineering","short":"JGGE","issn":"1090-0241","rss":"https://ascelibrary.org/action/showFeed?type=etoc&feed=rss&jc=jggefk"},
+    {"id":"geotechnique","name":"Géotechnique","short":"Géotechnique","issn":"0016-8505"}
+  ],
+  "other_feeds": []
+}

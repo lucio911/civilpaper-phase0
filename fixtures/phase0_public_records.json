@@ -1,0 +1,477 @@
+[
+  {
+    "title": "Unloading-Filling-Reinforcement (UFR) coupled control method for deep high-stress tunnels and FDM-based verification",
+    "doi": "10.1016/j.tust.2026.108043",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "隧道与衬砌",
+      "智能与数值模拟"
+    ],
+    "sources": [
+      "tust-crossref"
+    ]
+  },
+  {
+    "title": "Integrating borehole priors and shield operational parameters for high-fidelity geological reconstruction and tunnelling-induced ground response analysis",
+    "doi": "10.1016/j.tust.2026.108023",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "隧道与衬砌"
+    ],
+    "sources": [
+      "tust-crossref"
+    ]
+  },
+  {
+    "title": "Temperature profiles under the ceiling of subway train inside a tunnel with longitudinal ventilation",
+    "doi": "10.1016/j.tust.2026.107948",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "隧道与衬砌"
+    ],
+    "sources": [
+      "tust-crossref"
+    ]
+  },
+  {
+    "title": "Performance of spray-on liners for concrete maintenance holes to external water pressures",
+    "doi": "10.1016/j.tust.2026.108029",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "其他"
+    ],
+    "sources": [
+      "tust-crossref"
+    ]
+  },
+  {
+    "title": "Flood susceptibility assessment of urban metros using multi-metric Bayesian optimization integrating tree-based machine learning: A case study in Beijing",
+    "doi": "10.1016/j.tust.2026.107994",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "智能与数值模拟"
+    ],
+    "sources": [
+      "tust-crossref"
+    ]
+  },
+  {
+    "title": "Extraction failure mechanisms, breakout resistance, and prediction method for skirted spudcan foundations in soft clay",
+    "doi": "10.1016/j.compgeo.2026.108446",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "桩土与基础",
+      "黏土与循环荷载",
+      "裂缝与损伤",
+      "智能与数值模拟"
+    ],
+    "sources": [
+      "cg-crossref"
+    ]
+  },
+  {
+    "title": "Pore-scale framework for simulating freezing and thawing of saturated granular soils",
+    "doi": "10.1016/j.compgeo.2026.108494",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "其他"
+    ],
+    "sources": [
+      "cg-crossref"
+    ]
+  },
+  {
+    "title": "Micromechanical modeling of elastoplastic damage behavior in rock-like materials with multiscale heterogeneity",
+    "doi": "10.1016/j.compgeo.2026.108461",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "裂缝与损伤"
+    ],
+    "sources": [
+      "cg-crossref"
+    ]
+  },
+  {
+    "title": "The effect of segment joints on the thermo-hydro-mechanical response of energy tunnels",
+    "doi": "10.1016/j.compgeo.2026.108476",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "隧道与衬砌"
+    ],
+    "sources": [
+      "cg-crossref"
+    ]
+  },
+  {
+    "title": "Large-strain consolidation and evaporation behaviors of sediments in annular geotube cofferdams: Experimental and simulation studies",
+    "doi": "10.1016/j.compgeo.2026.108433",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2026-12",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "智能与数值模拟",
+      "岩土试验与监测"
+    ],
+    "sources": [
+      "cg-crossref"
+    ]
+  },
+  {
+    "title": "Mechanical Response of Kaolin Clay Subject to Cyclic Loading with Time-Varying Direction",
+    "doi": "10.1061/jggefk.gteng-15534",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2026-12-01",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "黏土与循环荷载"
+    ],
+    "sources": [
+      "jg-crossref"
+    ]
+  },
+  {
+    "title": "Unified Fluid Approach Based on Extension–Compression Apparent Viscosity for Liquefaction Triggering",
+    "doi": "10.1061/jggefk.gteng-13815",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2026-12-01",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "黏土与循环荷载"
+    ],
+    "sources": [
+      "jg-crossref"
+    ]
+  },
+  {
+    "title": "Mechanical Responses of Adjacent Pile Foundations to Superlarge Slurry Shield Tunneling: A Full-Scale Field Case Study",
+    "doi": "10.1061/jggefk.gteng-14747",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2026-12-01",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "隧道与衬砌",
+      "桩土与基础"
+    ],
+    "sources": [
+      "jg-crossref"
+    ]
+  },
+  {
+    "title": "Effect of Initial Static Shear on Cyclic Softening Behavior of Very Soft Clay",
+    "doi": "10.1061/jggefk.gteng-15119",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2026-12-01",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "黏土与循环荷载"
+    ],
+    "sources": [
+      "jg-crossref"
+    ]
+  },
+  {
+    "title": "A Model Coupled with Fractional-Derivative and Peridynamic Theory for Water Migration in Unsaturated Expansive Clay",
+    "doi": "10.1061/jggefk.gteng-14780",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2026-12-01",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "黏土与循环荷载"
+    ],
+    "sources": [
+      "jg-crossref"
+    ]
+  },
+  {
+    "title": "Dynamic response of Żelazny Most tailings storage facility in Poland to mining-induced vibrations",
+    "doi": "10.1680/jgeot.26.00045",
+    "journal": "Géotechnique",
+    "online": "2026-12-17",
+    "issued": "2026-12-17",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "其他"
+    ],
+    "sources": [
+      "geo-crossref"
+    ]
+  },
+  {
+    "title": "Slope-stabilising pile rows under undrained conditions: analytical and numerical investigation using an effective stress approach",
+    "doi": "10.1680/jgeot.25.00762",
+    "journal": "Géotechnique",
+    "online": "2026-12-08",
+    "issued": "2026-12-08",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "桩土与基础",
+      "智能与数值模拟"
+    ],
+    "sources": [
+      "geo-crossref"
+    ]
+  },
+  {
+    "title": "Resistance of rooted soils to suffusion under anisotropic stress",
+    "doi": "10.1680/jgeot.26.00127",
+    "journal": "Géotechnique",
+    "online": "2026-12-07",
+    "issued": "2026-12-07",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "其他"
+    ],
+    "sources": [
+      "geo-crossref"
+    ]
+  },
+  {
+    "title": "Soil–foundation–structure interaction in bridges with rocking foundations on unsaturated soil layers",
+    "doi": "10.1680/jgeot.26.00055",
+    "journal": "Géotechnique",
+    "online": "2026-12-01",
+    "issued": "2026-12-01",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "桩土与基础"
+    ],
+    "sources": [
+      "geo-crossref"
+    ]
+  },
+  {
+    "title": "Dual effects of biochar on water retention behaviour of compacted sand–clay mixtures",
+    "doi": "10.1680/jgeot.25.00588",
+    "journal": "Géotechnique",
+    "online": "2026-11-30",
+    "issued": "2026-11-30",
+    "created": null,
+    "feed_date": null,
+    "has_abstract": true,
+    "tags": [
+      "黏土与循环荷载"
+    ],
+    "sources": [
+      "geo-crossref"
+    ]
+  },
+  {
+    "title": "Assessing Allowable Cyclic Stress Ratio and Predicting Strain Accumulation for Saturated Reconstituted Loess under Undrained One-Way Cyclic Loading",
+    "doi": "10.1061/jggefk.gteng-15649",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2027-03-01",
+    "created": null,
+    "feed_date": "2026-12-26T08:00:00Z",
+    "has_abstract": false,
+    "tags": [
+      "黏土与循环荷载"
+    ],
+    "sources": [
+      "jg-rss"
+    ]
+  },
+  {
+    "title": "Hydrodynamics of Jet Grouting",
+    "doi": "10.1061/jggefk.gteng-15294",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2027-03-01",
+    "created": "2026-12-26T12:12:18Z",
+    "feed_date": "2026-12-26T08:00:00Z",
+    "has_abstract": true,
+    "tags": [
+      "岩土试验与监测"
+    ],
+    "sources": [
+      "jg-rss",
+      "jg-rss-crossref-1"
+    ]
+  },
+  {
+    "title": "2023 Terzaghi Lecture: Contributions toward Geoparameter Evaluation Using the Cone Penetration Test",
+    "doi": "10.1061/jggefk.gteng-15771",
+    "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
+    "online": null,
+    "issued": "2027-03-01",
+    "created": "2026-12-22T03:28:34Z",
+    "feed_date": "2026-12-21T08:00:00Z",
+    "has_abstract": true,
+    "tags": [
+      "岩土试验与监测"
+    ],
+    "sources": [
+      "jg-rss",
+      "jg-rss-crossref-2"
+    ]
+  },
+  {
+    "title": "Prediction of urban rail transit emergency delay levels and analysis of feature correlations using MTDFformer under multi-temporal heterogeneity",
+    "doi": "10.1016/j.tust.2026.108391",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2027-04",
+    "created": "2026-12-29T05:29:18Z",
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "智能与数值模拟"
+    ],
+    "sources": [
+      "recent-tust"
+    ]
+  },
+  {
+    "title": "Tunnel-Safe-v1.0: a dual-head multimodal large language model for risk assessment in underground utility tunnels based on spatial-coupling reasoning",
+    "doi": "10.1016/j.tust.2026.108420",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2027-04",
+    "created": "2026-12-29T05:29:18Z",
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "隧道与衬砌"
+    ],
+    "sources": [
+      "recent-tust"
+    ]
+  },
+  {
+    "title": "Lite-GLMSNet: a lightweight parallel CNN–Transformer network with dynamic multi-scale decoding for tunnel lining defect segmentation",
+    "doi": "10.1016/j.tust.2026.108409",
+    "journal": "Tunnelling and Underground Space Technology",
+    "online": null,
+    "issued": "2027-04",
+    "created": "2026-12-28T15:12:04Z",
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "隧道与衬砌",
+      "智能与数值模拟"
+    ],
+    "sources": [
+      "recent-tust"
+    ]
+  },
+  {
+    "title": "Deformation-informed 3D acoustic emission source localization and coupled AE-DIC analysis of progressive failure, strain localization, and crack development in rammed earth",
+    "doi": "10.1016/j.compgeo.2026.108977",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2027-05",
+    "created": "2026-12-29T06:01:53Z",
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "裂缝与损伤",
+      "岩土试验与监测"
+    ],
+    "sources": [
+      "recent-cg"
+    ]
+  },
+  {
+    "title": "Role of particle shape and size class in vibration-induced granular segregation: DEM insights into migration, orientation and contact-network evolution",
+    "doi": "10.1016/j.compgeo.2026.108979",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2027-05",
+    "created": "2026-12-28T15:11:13Z",
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "智能与数值模拟"
+    ],
+    "sources": [
+      "recent-cg"
+    ]
+  },
+  {
+    "title": "Probabilistic reconstruction of 3D excavation responses in loess using multi-task Bayesian compressive sensing with an adaptive stopping threshold",
+    "doi": "10.1016/j.compgeo.2026.108949",
+    "journal": "Computers and Geotechnics",
+    "online": null,
+    "issued": "2027-05",
+    "created": "2026-12-28T15:11:13Z",
+    "feed_date": null,
+    "has_abstract": false,
+    "tags": [
+      "黏土与循环荷载"
+    ],
+    "sources": [
+      "recent-cg"
+    ]
+  }
+]
