@@ -1,0 +1,145 @@
+name: CivilPaper · test or publish
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish publicly to the dedicated project Pages site"
+        type: boolean
+        default: false
+      live_sources:
+        description: "Fetch current public metadata (false = saved data)"
+        type: boolean
+        default: true
+      enable_ai:
+        description: "Allow configured paid/limited AI calls during publish"
+        type: boolean
+        default: false
+      notify:
+        description: "Send actual private ntfy notification after verification"
+        type: boolean
+        default: false
+# Enable only after Pages/AI/phone acceptance; the cron and variable gate must both be set.
+  # schedule:
+  #   - cron: '50 23 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: civilpaper-dedicated
+  cancel-in-progress: false
+jobs:
+  dry_run:
+    if: github.repository == 'lucio911/civilpaper-phase0' && github.event_name == 'workflow_dispatch' && !inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate preview without secrets
+        env:
+          LIVE: ${{ inputs.live_sources }}
+        run: |
+          mode=offline
+          if [ "$LIVE" = true ]; then mode=live; fi
+          python civilpaper.py --mode "$mode"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: civilpaper-dry-run
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+  build:
+    if: github.repository == 'lucio911/civilpaper-phase0' && github.ref_name == github.event.repository.default_branch && (inputs.publish || (github.event_name == 'schedule' && vars.CIVILPAPER_SCHEDULE_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Authorize isolated state persistence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Build metadata-only or explicitly enabled AI
+        env:
+          LIVE: ${{ inputs.live_sources || github.event_name == 'schedule' }}
+          AI_ENABLE: ${{ (inputs.enable_ai || (github.event_name == 'schedule' && vars.CIVILPAPER_AI_SCHEDULE_ENABLED == 'true')) && vars.AI_ENABLE == 'true' && 'true' || 'false' }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          S2_ENABLE: ${{ vars.S2_ENABLE }}
+          S2_API_KEY: ${{ secrets.S2_API_KEY }}
+          AI_MAX_CALLS_PER_RUN: "5"
+          AI_MAX_CALLS_PER_MONTH: "100"
+        run: |
+          mode=offline
+          if [ "$LIVE" = true ]; then mode=live; fi
+          args=()
+          if [ "$AI_ENABLE" = true ]; then args+=(--enable-ai); fi
+          python civilpaper.py --mode "$mode" --persist-git "${args[@]}"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expected-pages-status
+          path: dist/status.json
+          retention-days: 7
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: expected-pages-status
+          path: expected
+      - name: Verify deployed payload
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python tools/verify_public.py "$PAGE_URL" expected/status.json
+  notify:
+    if: (inputs.notify || (github.event_name == 'schedule' && vars.CIVILPAPER_NOTIFY_SCHEDULE_ENABLED == 'true')) && vars.NTFY_ENABLE == 'true'
+    needs: [verify,deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: expected-pages-status
+          path: expected
+      - name: Persist delivery state and send once
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          NTFY_ENABLE: "true"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/notify.py expected/status.json "$PAGE_URL"
