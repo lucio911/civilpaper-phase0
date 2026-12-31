@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4f5ef"><title>CivilPaper · 土木论文助手</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4f5ef"><title>CivilPaper · 土木论文助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png">
 <style>
 :root{--bg:#f4f5ef;--paper:#fff;--ink:#182e36;--muted:#63777b;--line:#dce5df;--teal:#17665d;--jade:#dceee6;--amber:#a45a24;--warm:#f9ede0;--shadow:0 10px 35px #12382b09;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Noto Serif CJK SC","Songti SC",serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--teal);text-underline-offset:3px}button,input,select{font:inherit}button{cursor:pointer}button,input,select,a{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ba7d28;outline-offset:3px}
@@ -16,7 +16,7 @@ header{border-bottom:1px solid var(--line);background:#f4f5efed;position:sticky;
  <section class="hero"><div class="hero-content"><div><div class="eyebrow">RESEARCH INTELLIGENCE · 土木工程</div><h1>论文早报</h1><p>从期刊新文到可追溯的研究线索。</p></div><div class="stamp"><span id="stamp-label">数据日期 · 北京</span><strong id="stamp">—</strong></div></div>
  <div class="stats"><div class="stat"><strong id="n-all">0</strong><span>全部论文</span></div><div class="stat"><strong id="n-new">0</strong><span id="new-label">当天新收录</span></div><div class="stat"><strong id="n-select">0</strong><span>高匹配精选</span></div><div class="stat"><strong id="n-fav">0</strong><span>本机收藏</span></div></div>
  <aside class="notice" id="notice"><span class="spot" aria-hidden="true"></span><span id="notice-text"></span></aside></section>
- <p class="small" id="service-state" aria-live="polite"></p>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between"><p class="small" id="service-state" aria-live="polite"></p><a class="btn primary" style="text-decoration:none" href="./push-setup.html">开启手机推送 🔔</a></div>
  <nav class="nav" role="tablist" aria-label="主要功能"><button class="tab" role="tab" id="tab-daily" aria-selected="true" aria-controls="panel-daily" data-tab="daily">✦ 今日精选</button><button class="tab" role="tab" id="tab-library" aria-selected="false" aria-controls="panel-library" data-tab="library">全部论文</button><button class="tab" role="tab" id="tab-faves" aria-selected="false" aria-controls="panel-faves" data-tab="faves">☆ 收藏</button><button class="tab" role="tab" id="tab-health" aria-selected="false" aria-controls="panel-health" data-tab="health">来源状态</button></nav>
  <section class="panel" role="tabpanel" id="panel-daily" aria-labelledby="tab-daily">
  <div class="sectionhead"><div><h2 id="daily-head">今日推荐</h2><p>按题名关键词粗筛；真实摘要证据另行标注。</p></div><button class="btn" id="see-all">查看全部 →</button></div><div class="grid" id="daily-grid"></div></section>
