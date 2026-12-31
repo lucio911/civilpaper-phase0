@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       notify:
-        description: "Send actual private ntfy notification after verification"
+        description: "Send configured Web Push or private ntfy after verification"
         type: boolean
         default: false
 # Public metadata + credential-gated optional services, planned 07:50 Asia/Shanghai (23:50 UTC previous day); repository gate also required.
@@ -69,7 +69,7 @@ jobs:
           LIVE: ${{ inputs.live_sources || github.event_name == 'schedule' }}
           AI_ENABLE: ${{ (github.event_name == 'schedule' || inputs.enable_ai) && vars.AI_ENABLE != 'false' && 'true' || 'false' }}
           AI_FREE_CONFIRMED: ${{ vars.AI_FREE_CONFIRMED }}
-          PUSH_CONFIGURED: ${{ (github.event_name == 'schedule' || inputs.notify) && vars.NTFY_ENABLE != 'false' && secrets.NTFY_TOPIC != '' && secrets.NTFY_TOKEN != '' && 'true' || 'false' }}
+          PUSH_CONFIGURED: ${{ (github.event_name == 'schedule' || inputs.notify) && ((vars.WEB_PUSH_ENABLE != 'false' && secrets.WEB_PUSH_CONFIG != '') || (vars.NTFY_ENABLE != 'false' && secrets.NTFY_TOPIC != '' && secrets.NTFY_TOKEN != '')) && 'true' || 'false' }}
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}
           AI_MODEL: gpt-6.2-astra
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
@@ -121,10 +121,13 @@ jobs:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
         run: python tools/verify_public.py "$PAGE_URL" expected/status.json
   notify:
-    if: (github.event_name == 'schedule' || inputs.notify) && vars.NTFY_ENABLE != 'false'
+    if: (github.event_name == 'schedule' || inputs.notify) && (vars.WEB_PUSH_ENABLE != 'false' || vars.NTFY_ENABLE != 'false')
     needs: [verify,deploy]
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
+    env:
+      WEB_PUSH_PRESENT: ${{ vars.WEB_PUSH_ENABLE != 'false' && secrets.WEB_PUSH_CONFIG != '' && 'true' || 'false' }}
+      NTFY_PRESENT: ${{ vars.NTFY_ENABLE != 'false' && secrets.NTFY_TOPIC != '' && secrets.NTFY_TOKEN != '' && 'true' || 'false' }}
     permissions:
       contents: write
     steps:
@@ -135,17 +138,29 @@ jobs:
         with:
           name: expected-pages-status
           path: expected
-      - name: Persist delivery state and send once
+      - name: Install locked push library without secrets
+        if: env.WEB_PUSH_PRESENT == 'true'
+        working-directory: tools/webpush
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm test
+      - name: Authorize isolated delivery ledger persistence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Send Chrome Web Push once
+        if: env.WEB_PUSH_PRESENT == 'true'
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          WEB_PUSH_ENABLE: ${{ vars.WEB_PUSH_ENABLE }}
+          WEB_PUSH_CONFIG: ${{ secrets.WEB_PUSH_CONFIG }}
+        run: node tools/webpush/notify.cjs expected/status.json "$PAGE_URL"
+      - name: Send private ntfy once
+        if: env.WEB_PUSH_PRESENT != 'true' && env.NTFY_PRESENT == 'true'
         env:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
           NTFY_ENABLE: "true"
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$NTFY_TOPIC" ] || [ -z "$NTFY_TOKEN" ]; then
-            echo 'Notification not sent: private subscription not configured.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          python tools/notify.py expected/status.json "$PAGE_URL"
+        run: python tools/notify.py expected/status.json "$PAGE_URL"
+      - name: Explain skipped notification
+        if: env.WEB_PUSH_PRESENT != 'true' && env.NTFY_PRESENT != 'true'
+        run: echo 'Notification not sent: no configured browser or private ntfy subscription.' >> "$GITHUB_STEP_SUMMARY"
