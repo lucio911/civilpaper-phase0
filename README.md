@@ -10,7 +10,7 @@
 
 - 每日北京时间 07:50 开始自动采集题录、单元测试、发布和 HTTPS 内容哈希验证。GitHub 调度可能延迟或错过；以网页更新时间/来源健康和 Actions 运行结果为准。
 - 2026-12-30 10:41（北京时间）线上验收：180 个不同 DOI、5 条精选、167 条待核 RSS 线索、7 个来源正常、29 项单元测试通过。
-- 期刊全文和原始摘要不存入公开仓库。真实 AI 总结及手机通知目前均未开通；定时流程只更新公开题录。
+- 期刊全文和原始摘要不存入公开仓库。独立 AI 摘要与 ntfy 手机通知由同一个 GitHub Actions 定时流程分别驱动，缺少凭证自动跳过，不影响每日题录。网页显示本次配置状态和实际摘要数量，不把脚本通过视为手机收到。
 
 ## 手动核验与备用
 
@@ -20,3 +20,17 @@
 - 单元测试：`python -m unittest discover -s tests -v`。
 - Actions 手动预览默认不发布、不使用密钥、不发送通知。不要提交个人收藏、私密订阅或密钥至此公开仓库。
 - 暂停每日更新：将本仓库的 `CIVILPAPER_SCHEDULE_ENABLED` 变量设为 `false`，或禁用该工作流。
+
+## 启用独立摘要与 Android 推送
+
+仅仓库所有者配置。不要将 API Key、私有主题或令牌写入聊天、代码、Issue、Actions 手动运行表单或网站。无需 NAS，也不使用本机或 ChatGPT/Codex 额度。
+
+**独立 AI：** 需要已授权、不产生收费且硬性阻止超额计费的 HTTPS 模型服务，明确支持 OpenAI 兼容的 `/chat/completions`，接受 `gpt-6.2-astra` 与 `reasoning_effort=ultra`，响应能核对同一模型标识。ChatGPT Plus 订阅本身不是 API 凭证，也不能用 ChatGPT 登录令牌代替。没有符合条件的服务就保持题录模式，不会调用替代模型。推理请求/响应的标识不能证明服务商内部路由。
+1. 在[仓库 Secrets](https://github.com/lucio911/civilpaper-phase0/settings/secrets/actions)新增 `AI_API_KEY`；[仓库 Variables](https://github.com/lucio911/civilpaper-phase0/settings/variables/actions)新增 `AI_BASE_URL`（服务商提供的无密钥基础 URL，包括需要的 /v1，不含末尾 /chat/completions）。确认服务端有零费用保障后，才将 `AI_FREE_CONFIRMED` 设为 `true`。
+2. 默认每轮最多5次、每月100次。计数限制不是价格保障。只有匹配方向且有可用公开摘要的工作才请求模型；对不获证据支持的字段不展示，按论文/摘要缓存，状态不明不重复提交。成功生成的中文摘要公开展示；只提交未保密的文献信息。
+
+**Android 手机：** 先在 ntfy 客户端配置自己在 ntfy.sh 已有权限的私有主题，并开启系统通知；手机需有读权限。向同一主题配置有发布权限的最小权限凭证，确保未授权者不能读写。随机主题名不是访问控制；若账户没有私有主题，请不要改用公开主题或直接开通付费服务。
+1. 在同一[仓库 Secrets](https://github.com/lucio911/civilpaper-phase0/settings/secrets/actions)分别新增 `NTFY_TOPIC`（主题名，不含网址）及 `NTFY_TOKEN`（发布令牌）。只支持 https://ntfy.sh，不传递私人笔记。
+2. 配妥当日起，线上发布经校验后每天至多推送一次（包括精选题名和已有摘要，无摘要标“仅题录”）。07:50 日更可能延迟：08:30 前发起的通知会尽量延时至08:30，之后完成则当时推送。Actions 的 accepted 是服务端确认，不是手机送达回执。
+3. 即时验收可在 [Actions](https://github.com/lucio911/civilpaper-phase0/actions/workflows/civilpaper.yml) 的 Run workflow 选 main，打开 publish、live_sources 和要测试的 enable_ai 或 notify。只设置了其中一项的凭证即可独立验收。不要为了测试一天内重复发送；服务端是否接收不明时不重发。
+4. 暂停单项功能可将对应 Repository variable `AI_ENABLE` 或 `NTFY_ENABLE` 设为 `false`；不影响题录与另一项功能。
