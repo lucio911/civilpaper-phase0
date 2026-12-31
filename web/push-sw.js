@@ -1,0 +1,5 @@
+'use strict';
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>{const d=(()=>{try{return e.data?.json()||{}}catch{return {}}})();const day=typeof d.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.day)?d.day:'update';e.waitUntil(self.registration.showNotification(typeof d.title==='string'?d.title.slice(0,90):'CivilPaper · 论文更新',{body:typeof d.body==='string'?d.body.slice(0,1200):'点击查看早报。',icon:new URL('./icon-192.png',self.registration.scope).href,tag:'civilpaper-'+day}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const target=self.registration.scope;e.waitUntil((async()=>{const same=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).find(c=>c.url.startsWith(target)&&typeof c.focus==='function');if(same){await same.focus();if(typeof same.navigate==='function')await same.navigate(target)}else await self.clients.openWindow(target)})())});
