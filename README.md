@@ -34,3 +34,11 @@
 2. 配妥当日起，线上发布经校验后每天至多推送一次（包括精选题名和已有摘要，无摘要标“仅题录”）。07:50 日更可能延迟：08:30 前发起的通知会尽量延时至08:30，之后完成则当时推送。Actions 的 accepted 是服务端确认，不是手机送达回执。
 3. 即时验收可在 [Actions](https://github.com/lucio911/civilpaper-phase0/actions/workflows/civilpaper.yml) 的 Run workflow 选 main，打开 publish、live_sources 和要测试的 enable_ai 或 notify。只设置了其中一项的凭证即可独立验收。不要为了测试一天内重复发送；服务端是否接收不明时不重发。
 4. 暂停单项功能可将对应 Repository variable `AI_ENABLE` 或 `NTFY_ENABLE` 设为 `false`；不影响题录与另一项功能。
+
+### 免费方式：Android Chrome Web Push（推荐）
+
+无需另一个通知账户、付费服务或自己的服务器。在手机 Chrome 打开[绑定页面](https://lucio911.github.io/civilpaper-phase0/push-setup.html)，点击绑定并允许通知；点击复制配置，再直接粘贴到[GitHub Actions Secret](https://github.com/lucio911/civilpaper-phase0/settings/secrets/actions/new)（Name: `WEB_PUSH_CONFIG`）。配置含 VAPID 私钥和订阅秘密，浏览器在本地生成；不自动上传、不写持久浏览器存储、不公开展示。每个仓库绑定一台手机。若已有配置，重新绑定后编辑同名 Secret。不要在聊天发密钥。网页底部链接提供本机通知测试、GitHub 远程推送测试及取消绑定。
+
+每日实际发布校验通过后尝试发送一条公开论文简报；时间取决于 GitHub 调度，Chrome Web Push 不支持 ntfy 的定时延迟选项，因此可能早于或晚于 08:30。接收端须允许 Chrome 通知并能连接 FCM。若同时配置 ntfy，优先 Chrome Web Push，且投递状态不明时不会自动回退/重发。手机换机、订阅失效或撤销通知权限后需重新配置。系统推送服务接收不等于手机已显示，要看 Android 通知栏。
+
+不需推送时，将仓库变量 `WEB_PUSH_ENABLE` 设为 `false` 或删除 Secret 并取消手机订阅。服务只接受 Chrome FCM HTTPS 订阅，使用锁定依赖加密 VAPID，配置永不进入网页数据、仓库文件或日志。浏览器通知设置参阅 [Push API](https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe)。

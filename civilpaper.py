@@ -4,6 +4,7 @@ import argparse, datetime as dt, hashlib, html, ipaddress, json, os, pathlib, re
 import urllib.error as ue
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
+from tools.push_assets import build_assets
 
 ROOT=pathlib.Path(__file__).resolve().parent
 TZ=ZoneInfo('Asia/Shanghai')
@@ -364,6 +365,7 @@ def build(data,out):
  (out/'index.html').write_text(page,encoding='utf-8')
  (out/'.nojekyll').write_text('')
  marker={'sha256':sha(page),'mode':data['mode'],'updated':data['updated'],'date':data['updated'][:10],'count':len(rows),'selected':len(payload['selected']),'new_count':len(payload['daily_new']),'pending_count':len(pending),'matched_by_pii':matched,'source_issues':sum(v['status'] in ('unavailable','partial') for v in data['health'].values())}
+ marker['assets']=build_assets(ROOT/'web',out)
  marker['services']=payload['services']
  marker['briefs']=[{'title':confirmed[k]['title'][:180],'note':(confirmed[k].get('summary') or {}).get('result') or (confirmed[k].get('summary') or {}).get('method') or ''} for k in payload['selected'][:3]]
  write(out/'status.json',marker)
