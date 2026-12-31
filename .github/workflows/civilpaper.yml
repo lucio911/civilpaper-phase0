@@ -11,14 +11,14 @@ on:
         type: boolean
         default: true
       enable_ai:
-        description: "Allow configured paid/limited AI calls during publish"
+        description: "Use the authorized no-charge Astra Ultra endpoint if configured"
         type: boolean
         default: false
       notify:
         description: "Send actual private ntfy notification after verification"
         type: boolean
         default: false
-# Public metadata refresh only, planned 07:50 Asia/Shanghai (23:50 UTC previous day); repository gate also required.
+# Public metadata + credential-gated optional services, planned 07:50 Asia/Shanghai (23:50 UTC previous day); repository gate also required.
   schedule:
     - cron: '50 23 * * *'
 permissions:
@@ -67,9 +67,11 @@ jobs:
       - name: Build metadata-only or explicitly enabled AI
         env:
           LIVE: ${{ inputs.live_sources || github.event_name == 'schedule' }}
-          AI_ENABLE: ${{ (github.event_name == 'workflow_dispatch' && inputs.enable_ai) && vars.AI_ENABLE == 'true' && 'true' || 'false' }}
+          AI_ENABLE: ${{ (github.event_name == 'schedule' || inputs.enable_ai) && vars.AI_ENABLE != 'false' && 'true' || 'false' }}
+          AI_FREE_CONFIRMED: ${{ vars.AI_FREE_CONFIRMED }}
+          PUSH_CONFIGURED: ${{ (github.event_name == 'schedule' || inputs.notify) && vars.NTFY_ENABLE != 'false' && secrets.NTFY_TOPIC != '' && secrets.NTFY_TOKEN != '' && 'true' || 'false' }}
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}
-          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_MODEL: gpt-6.2-astra
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           S2_ENABLE: ${{ vars.S2_ENABLE }}
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
@@ -119,7 +121,7 @@ jobs:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
         run: python tools/verify_public.py "$PAGE_URL" expected/status.json
   notify:
-    if: (github.event_name == 'workflow_dispatch' && inputs.notify) && vars.NTFY_ENABLE == 'true'
+    if: (github.event_name == 'schedule' || inputs.notify) && vars.NTFY_ENABLE != 'false'
     needs: [verify,deploy]
     runs-on: ubuntu-latest
     timeout-minutes: 4
@@ -142,4 +144,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$NTFY_TOPIC" ] || [ -z "$NTFY_TOKEN" ]; then
+            echo 'Notification not sent: private subscription not configured.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           python tools/notify.py expected/status.json "$PAGE_URL"
