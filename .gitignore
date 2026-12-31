@@ -5,3 +5,5 @@ __pycache__/
 *.opml
 dist/
 artifacts/
+
+node_modules/
