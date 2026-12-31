@@ -163,4 +163,5 @@ jobs:
         run: python tools/notify.py expected/status.json "$PAGE_URL"
       - name: Explain skipped notification
         if: env.WEB_PUSH_PRESENT != 'true' && env.NTFY_PRESENT != 'true'
-        run: echo 'Notification not sent: no configured browser or private ntfy subscription.' >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo 'Notification not sent: no configured browser or private ntfy subscription.' >> "$GITHUB_STEP_SUMMARY"
