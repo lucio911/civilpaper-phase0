@@ -13,6 +13,10 @@ for i in range(6):
   assert hashlib.sha256(body).hexdigest()==expect['sha256']
   with urllib.request.urlopen(a.base.rstrip('/')+'/status.json?v='+expect['sha256'][:12],timeout=25) as r:public=json.load(r)
   assert public==expect
+  allowed={"push-setup.html","push-setup.js","push-sw.js","manifest.webmanifest","icon-192.png","icon-512.png"}
+  assert set(expect.get("assets",{}))<=allowed
+  for asset,digest in expect.get("assets",{}).items():
+   with urllib.request.urlopen(a.base+asset+"?v="+digest[:12],timeout=25) as r: assert hashlib.sha256(r.read()).hexdigest()==digest
   print('Public HTML and status match expected SHA-256:',expect['sha256']);break
  except Exception:
   if i==5:raise
