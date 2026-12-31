@@ -16,6 +16,7 @@ header{border-bottom:1px solid var(--line);background:#f4f5efed;position:sticky;
  <section class="hero"><div class="hero-content"><div><div class="eyebrow">RESEARCH INTELLIGENCE · 土木工程</div><h1>论文早报</h1><p>从期刊新文到可追溯的研究线索。</p></div><div class="stamp"><span id="stamp-label">数据日期 · 北京</span><strong id="stamp">—</strong></div></div>
  <div class="stats"><div class="stat"><strong id="n-all">0</strong><span>全部论文</span></div><div class="stat"><strong id="n-new">0</strong><span id="new-label">当天新收录</span></div><div class="stat"><strong id="n-select">0</strong><span>高匹配精选</span></div><div class="stat"><strong id="n-fav">0</strong><span>本机收藏</span></div></div>
  <aside class="notice" id="notice"><span class="spot" aria-hidden="true"></span><span id="notice-text"></span></aside></section>
+ <p class="small" id="service-state" aria-live="polite"></p>
  <nav class="nav" role="tablist" aria-label="主要功能"><button class="tab" role="tab" id="tab-daily" aria-selected="true" aria-controls="panel-daily" data-tab="daily">✦ 今日精选</button><button class="tab" role="tab" id="tab-library" aria-selected="false" aria-controls="panel-library" data-tab="library">全部论文</button><button class="tab" role="tab" id="tab-faves" aria-selected="false" aria-controls="panel-faves" data-tab="faves">☆ 收藏</button><button class="tab" role="tab" id="tab-health" aria-selected="false" aria-controls="panel-health" data-tab="health">来源状态</button></nav>
  <section class="panel" role="tabpanel" id="panel-daily" aria-labelledby="tab-daily">
  <div class="sectionhead"><div><h2 id="daily-head">今日推荐</h2><p>按题名关键词粗筛；真实摘要证据另行标注。</p></div><button class="btn" id="see-all">查看全部 →</button></div><div class="grid" id="daily-grid"></div></section>
@@ -78,6 +79,7 @@ const pending=D.pending||[];if(pending.length){q('#pending-box').hidden=false;q(
 let bad=Object.values(D.health).filter(v=>v.status==='unavailable'||v.status==='partial').length;
 if(D.mode==='seed'){q('#new-label').textContent='测试样本';q('#daily-head').textContent='样本高匹配精选';q('#notice-text').textContent='可部署试用版：使用 2026-12-30 的公开题录样本，非今日实时新文；尚未生成真实 AI 摘要或接通手机。'}
 else{q('#notice-text').textContent=(bad?bad+' 个来源存在获取限制，内容可能不完整。':'本轮来源检查已完成。')+' 未确认的首发日期和摘要不会被推断。';if(pending.length)q('#notice-text').textContent+=' 另有 '+pending.length+' 条无 DOI 的 RSS 线索，见来源状态，不计入已收录论文。';q('#notice').classList.toggle('warning',bad>0)}
+const svc=D.services||{}; q('#service-state').textContent='AI 摘要：'+(svc.ai_configured?'已配置':'未在本次运行启用')+' · 已有 '+(svc.summarized||0)+' 篇摘要。手机推送：'+(svc.push_configured?'已配置；请以手机实际接收为准':'未在本次运行启用')+'。';
 refresh();
 </script>
 </body></html>

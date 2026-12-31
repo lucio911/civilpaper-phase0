@@ -11,6 +11,9 @@ def prepare(marker,url,now):
  if marker['date']!=day.isoformat():raise ValueError('stale report')
  if not url.startswith('https://lucio911.github.io/civilpaper-phase0/'):raise ValueError('unexpected Pages URL')
  payload={'title':'CivilPaper · '+day.isoformat(),'message':f"论文早报已更新：新发现 {marker['new_count']} 篇，精选 {marker['selected']} 篇。点击查看来源状态及论文。",'click':url,'tags':['books']}
+ for row in marker.get('briefs',[])[:3]:
+  title=' '.join(row.get('title','').split())[:130];note=' '.join(row.get('note','').split())[:100]
+  if title:payload['message']+='\n• '+title+('：'+note if note else '（仅题录）')
  if marker.get('source_issues',0):payload['message']+=f" {marker['source_issues']} 个来源存在缺口，不能认定无新增。"
  target=dt.datetime.combine(day,dt.time(8,30),TZ);gap=(target-now.astimezone(TZ)).total_seconds()
  if gap>=20:payload['delay']=str(int(target.timestamp()))
@@ -39,6 +42,10 @@ def main():
  def send(payload):
   body=dict(payload,topic=topic)
   req=urllib.request.Request('https://ntfy.sh/',data=json.dumps(body,ensure_ascii=False).encode('utf-8'),headers={'Content-Type':'application/json','Authorization':'Bearer '+token})
-  with urllib.request.urlopen(req,timeout=20) as r:return r.status==200 and bool(json.load(r).get('id'))
- print('Delivery state:',post_once(state,marker['date'],p,commit,send))
+  class NoRedirect(urllib.request.HTTPRedirectHandler):
+   def redirect_request(self,*args):return None
+  with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r:return r.status==200 and bool(json.load(r).get('id'))
+ result=post_once(state,marker['date'],p,commit,send)
+ print('Delivery state:',result)
+ if result=='unconfirmed': raise SystemExit('No ntfy acceptance receipt; do not automatically resend.')
 if __name__=='__main__':main()
